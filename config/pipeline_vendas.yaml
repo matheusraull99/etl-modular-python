@@ -1,0 +1,27 @@
+name: vendas_diario
+run_id: "{{ now('%Y%m%d_%H%M%S') }}"
+
+extract:
+  type: csv
+  path: data/vendas_raw.csv
+  read_options:
+    sep: ","
+    encoding: utf-8
+
+transform:
+  - type: rename
+    map:
+      COD_CLIENTE: cliente_id
+      VLR: valor
+      DT: data
+  - type: filter
+    expr: "valor > 0"
+  - type: derive
+    columns:
+      mes: "pd.to_datetime(data).dt.to_period('M').astype(str)"
+
+load:
+  type: postgres
+  url: postgresql+psycopg2://etl:etl@localhost:5432/etl
+  table: stg.vendas
+  if_exists: append

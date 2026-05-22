@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+*.egg-info/
+data/*.csv
+data/*.parquet
+.pytest_cache/
+.env
+.idea/
+.vscode/
